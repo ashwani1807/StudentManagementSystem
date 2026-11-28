@@ -1,0 +1,97 @@
+﻿@page "/students"
+
+@using StudentManagementSystem.Models
+@using StudentManagementSystem.Data
+@using Microsoft.EntityFrameworkCore
+
+@inject ApplicationDbContext Db
+
+<h3>Student Registration</h3>
+
+<div class="mb-3">
+    <label>Student Name</label>
+    <input class="form-control" @bind="student.Name" />
+</div>
+
+<div class="mb-3">
+    <label>Email</label>
+    <input class="form-control" @bind="student.Email" />
+</div>
+
+<div class="mb-3">
+    <label>Branch</label>
+    <input class="form-control" @bind="student.Branch" />
+</div>
+
+<button class="btn btn-primary" @onclick="AddStudent">
+    Save Student
+</button>
+
+<p>@message</p>
+
+<hr />
+
+<h3>Registered Students</h3>
+
+@if (students.Count == 0)
+{
+    <p>No students registered yet.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Branch</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var s in students)
+            {
+                <tr>
+                    <td>@s.Id</td>
+                    <td>@s.Name</td>
+                    <td>@s.Email</td>
+                    <td>@s.Branch</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    Student student = new Student();
+
+    List<Student> students = new List<Student>();
+
+    string message = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadStudents();
+    }
+
+    async Task LoadStudents()
+    {
+        students = await Db.Students
+            .AsNoTracking()
+            .ToListAsync();
+    }
+
+    async Task AddStudent()
+    {
+        Db.Students.Add(student);
+
+        await Db.SaveChangesAsync();
+
+        message = "Student saved successfully!";
+
+        student = new Student();
+
+        await LoadStudents();
+    }
+}

@@ -1,0 +1,27 @@
+
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.Backup.tmp
+
+# Local databases
+*.mdf
+*.ldf
+*.db
+
+# Environment secrets
+.env
+.env.*
+
+# Keep example environment files if added later
+!.env.example
